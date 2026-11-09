@@ -140,3 +140,20 @@
     - 实现层：implementation/01-架构, 02-实现, 03-数据流转, 04-模型, 05-接口, 06-测试
     - 测试状态：❌ 该模块无测试（tests/ 10 组直接关键词全 0 命中，宽口径逐一核验；无 known-failures.md）
     - 子专家：无
+
+## 节点管理对接专家（职责摘要见 agent.md）
+- 模块根：bk-monitor-base/src/bk_monitor_base/infras/nodeman_control/ + bk-monitor-base/src/bk_monitor_base/infras/third_party_api/nodeman/ + bkmonitor/api/node_man_v3/ + bkmonitor/bkmonitor/utils/nodeman.py + bklog/apps/log_databus/nodeman_v3/
+- 生成日期：2026-11-04  git commit：未提交（工作区）（资产基线，创建/全量更新时刷新）
+- 匹配关键词：节点管理, NodeMan, nodeman_v3, ENABLE_NODEMAN_V3, 版本开关, 灰度, Proxy, Agent状态, 插件安装, plugin_search, process/list, 版本解析, 部署策略, 粘性绑定, bk-nodemgr
+- 契约层：C0-使用总览, C1-能力契约, C2-使用流程, C4-数据流向与消费, C5-关键决策（10 条）
+- 实现层：implementation/01-架构
+- 测试状态：⚠️ 分层差异：监控侧 SaaS 层 ✅ 可跑（tests/api/node_man 26 passed、test_collection_capabilities 31 passed）；监控侧 base 层 ❌ 无法运行（缺独立 settings/MySQL 测试库）；日志侧 ❌ 无法运行（缺 bamboo-pipeline 等依赖）
+- 子专家：
+  - **监控侧V3接入子专家**（sub-experts/监控侧V3接入子专家/）：能力契约双实现、V2/V3 原生资源、监控门面、开关判定
+    - 匹配关键词：HostQueries, OfficialPlugins, V3HostQueries, V3OfficialPlugins, NodeManV3Resource, list_hosts, plugin/install, latest, 官方插件安装, Proxy查询, Agent状态, 字段映射, 分页500
+    - 契约层：C0-使用总览, C1-能力契约
+    - 实现层：implementation/01-架构, 02-实现, 05-接口, 06-测试, 07-运维
+  - **日志侧V3采集子专家**（sub-experts/日志侧V3采集子专家/）：采集项期望态、部署策略、工作流、状态收敛、灰度准入
+    - 匹配关键词：BKNodeV3Api, NodeManV3Binding, NodeManV3Operation, FeatureToggle, should_use_nodeman_v3, CollectorStatusReader, reconcile, 部署策略, workflow, 粘性绑定, 采集项状态
+    - 契约层：C0-使用总览, C1-能力契约
+    - 实现层：implementation/01-架构, 02-实现, 03-数据流转, 04-模型, 05-接口, 06-测试, 07-运维

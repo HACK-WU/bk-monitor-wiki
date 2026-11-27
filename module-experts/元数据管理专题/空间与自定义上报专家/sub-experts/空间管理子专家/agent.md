@@ -2,11 +2,11 @@
 
 - **一句话职责**：管理监控系统的业务空间隔离模型（Space/SpaceType/SpaceDataSource/SpaceResource）和 Redis 路由推送机制（SpaceTableIDRedis）
 - **负责的模块**：
-  - `bk-monitor-base/src/bk_monitor_base/metadata/models/space/space.py` — Space/SpaceType/SpaceDataSource/SpaceResource/SpaceStickyInfo/BkAppSpaceRecord 模型定义（223 行）
-  - `bk-monitor-base/src/bk_monitor_base/metadata/models/space/constants.py` — 空间常量、枚举、Redis 键空间定义（197 行）
-  - `bk-monitor-base/src/bk_monitor_base/metadata/models/space/managers.py` — SpaceManager/SpaceTypeManager/SpaceResourceManager（171 行）
-  - `bk-monitor-base/src/bk_monitor_base/metadata/models/space/space_table_id_redis.py` — SpaceTableIDRedis 路由推送核心类（1684 行，74KB）
-  - `bk-monitor-base/src/bk_monitor_base/metadata/models/space/utils.py` — 空间工具函数：创建/更新/合并/禁用空间、数据源授权、BCS 空间创建（1161 行）
+  - `/root/bk-monitor/bkmonitor/metadata/models/space/space.py` — Space/SpaceType/SpaceDataSource/SpaceResource/SpaceStickyInfo/BkAppSpaceRecord 模型定义（223 行）
+  - `/root/bk-monitor/bkmonitor/metadata/models/space/constants.py` — 空间常量、枚举、Redis 键空间定义（197 行）
+  - `/root/bk-monitor/bkmonitor/metadata/models/space/managers.py` — SpaceManager/SpaceTypeManager/SpaceResourceManager（171 行）
+  - `/root/bk-monitor/bkmonitor/metadata/models/space/space_table_id_redis.py` — SpaceTableIDRedis 路由推送核心类（1684 行，74KB）
+  - `/root/bk-monitor/bkmonitor/metadata/models/space/utils.py` — 空间工具函数：创建/更新/合并/禁用空间、数据源授权、BCS 空间创建（1161 行）
 - **何时找这个子专家**：
   - 需要理解四种空间类型（BKCC/BCS/BKCI/BKSAAS）的隔离原理和差异
   - 需要排查空间路由推送到 Redis 的问题（空间-结果表映射、数据标签路由、结果表详情）

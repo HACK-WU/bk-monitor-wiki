@@ -2,7 +2,7 @@
 
 > **创建时间**: 2026-07-27
 > **最后更新**: 2026-07-28
-> **模块路径**: `bk-monitor-base/src/bk_monitor_base/metadata/`
+> **模块路径**: `/root/bk-monitor/bkmonitor/metadata/`
 > **专题路径**: `.module-experts/元数据管理专题/`
 > **状态**: ✅ 全部批次完成（Batch 0/1/2/3/4）
 
@@ -14,28 +14,35 @@
 
 | 维度 | 数据 |
 |------|------|
-| 根级子包 | 11 个（constants/data/dataflow/management/migrations/models/resources/service/task/tools/utils） |
-| models/ 子包 | 7 个（bcs/bkdata/custom_report/data_link/record_rule/space/vm）+ 8 个根级模型文件 |
-| task/ 文件 | 17 个，`tasks.py` 单文件 86KB |
-| resources/ 文件 | 8 个，`resources.py` 单文件 152KB |
-| utils/ 文件 | 30+ 个工具模块 |
-| management/commands/ | 20+ 个管理命令 |
-| data/ 种子数据 | 20+ JSON + 18 个 k8s_metrics YAML |
-| 超大文件（>50KB） | 9 个 |
+| 根级子包 | 12 个（agents/data/docs/management/migrations/models/resources/service/task/tests/tools/utils） |
+| 根级模块文件 | 10 个（`__init__.py`、`admin.py`、`apps.py`、`builtin_metrics.py`、`config.py`、`health_check.py`、`migration_util.py`、`signals.py`、`views.py`、`README.md`） |
+| models/ 子包 | 7 个（bcs/bkdata/custom_report/data_link/record_rule/space/vm）+ 12 个根级模型文件 |
+| task/ 文件 | 20 个 py，`tasks.py` 单文件 113,860 B |
+| resources/ 文件 | 11 个 py，`resources.py` 单文件 166,360 B |
+| utils/ 文件 | 15 个工具模块 |
+| management/commands/ | 66 个管理命令 |
+| migrations/ | 405 个 py 迁移文件 |
+| data/ 种子数据 | 8 项（7 个 JSON/TXT）+ 27 个 k8s_metrics YAML |
+| 全模块 py | 803 个 |
+| 超大文件（>50KB） | 20 个 |
 
 ### 1.2 超大文件 Top 9
 
+> 数据来源：`find bkmonitor/metadata -name '*.py' -size +50k` 实测字节数（2026-11-25 复核），括号内为字节数。
+
 | 文件 | 大小 | 所属专家 |
 |------|------|----------|
-| `models/storage.py` | **240 KB** | 存储与数据链路 |
-| `resources/resources.py` | **152 KB** | API与工具库 |
-| `models/result_table.py` | **139 KB** | 元数据核心模型 |
-| `models/constants.py` | **139 KB** | T0 统一索引（全局常量，不归属单一专家） |
-| `models/custom_report/time_series.py` | **106 KB** | 空间与自定义上报 |
-| `models/space/space_table_id_redis.py` | **74 KB** | 空间与自定义上报 |
-| `models/data_source.py` | **62 KB** | 元数据核心模型 |
-| `models/es_snapshot.py` | **55 KB** | 存储与数据链路 |
-| `models/data_link/data_link.py` | **56 KB** | 存储与数据链路 |
+| `models/storage.py` | **335 KB**（342,724 B） | 存储与数据链路 |
+| `management/commands/check_bcs_cluster_status.py` | **173 KB**（177,367 B） | 存储与数据链路（BCS 集群巡检命令） |
+| `models/data_link/data_link.py` | **171 KB**（175,349 B） | 存储与数据链路 |
+| `resources/resources.py` | **162 KB**（166,360 B） | API与工具库 |
+| `models/result_table.py` | **162 KB**（165,916 B） | 元数据核心模型 |
+| `models/constants.py` | **140 KB**（142,925 B） | T0 统一索引（全局常量，不归属单一专家） |
+| `models/custom_report/time_series.py` | **120 KB**（122,945 B） | 空间与自定义上报 |
+| `task/tasks.py` | **111 KB**（113,860 B） | 任务调度与运维 |
+| `models/space/space_table_id_redis.py` | **101 KB**（103,227 B） | 空间与自定义上报 |
+
+> 次一级（50 KB ~ 100 KB，共 9 个，其中 5 个为单测）：`resources/bkdata_link.py`(87,785)、`task/bkbase.py`(83,905)、`models/data_link/data_link_configs.py`(81,977)、`models/data_link/relation.py`(77,040)、`models/data_source.py`(69,250)、`models/record_rule/v4/models.py`(62,519)、`models/es_snapshot.py`(56,179)；单测：`tests/data_link/test_data_link.py`(341,476)、`tests/test_models.py`(67,277)、`tests/record_rule/test_v4_operator.py`(66,726)、`tests/test_access_to_bk_data.py`(57,398)、`tests/space/test_mixed_storage_result_table_detail.py`(55,090)。
 
 ### 1.3 结论
 
@@ -80,7 +87,7 @@
 ├── 存储与数据链路专家/                    ← 专家层 (Batch 1)
 │   ├── (同上结构)
 │   └── sub-experts/
-│       ├── 存储引擎子专家/               ← storage.py 240KB
+│       ├── 存储引擎子专家/               ← storage.py 335KB
 │       └── 数据链路子专家/
 │
 ├── 空间与自定义上报专家/                  ← 专家层 (Batch 1)
@@ -97,9 +104,13 @@
 │       ├── 01-架构.md ~ 05-接口.md
 │
 └── API与工具库专家/                      ← 专家层 (Batch 2)
-    ├── (同上结构)
+    ├── agent.md
+    ├── C0-使用总览.md
+    ├── C1-能力契约.md
+    ├── implementation/
+    │   ├── 01-架构.md ~ 05-接口.md
     └── sub-experts/
-        ├── API资源子专家/               ← resources.py 152KB
+        ├── API资源子专家/               ← resources.py 162KB
         └── BCS与工具库子专家/
 ```
 
@@ -121,8 +132,8 @@
 | 1 | 元数据核心模型 | data_source, result_table, common, entity_relation | 2 | Batch 1 |
 | 2 | 存储与数据链路 | storage, data_link, es_snapshot, influxdb_cluster, vm/ | 2 | Batch 1 |
 | 3 | 空间与自定义上报 | space/, custom_report/, record_rule/ | 2 | Batch 1 |
-| 4 | 任务调度与运维 | task/, management/commands/, dataflow/, health_check | 0 | Batch 2 |
-| 5 | API与工具库 | resources/, utils/, service/, bcs/ | 2 | Batch 2 |
+| 4 | 任务调度与运维 | task/, management/commands/, service/(数据流转), health_check | 0 | Batch 2 |
+| 5 | API与工具库 | resources/, utils/, service/, models/bcs/ | 2 | Batch 2 |
 | 6 | 元数据种子数据与数据字典 | data/ 种子数据文件 + 加载机制 | 0 | Batch 4 |
 
 ### 3.2 专家 1：元数据核心模型
@@ -133,12 +144,12 @@
 
 | 文件 | 大小 | 主要内容 |
 |------|------|---------|
-| `models/data_source.py` | 62 KB | DataSource 模型、数据源 CRUD、连接管理 |
-| `models/result_table.py` | 139 KB | ResultTable、ResultTableField、Label 模型与管理逻辑 |
-| `models/common.py` | 9 KB | 基础模型抽象、公共字段 |
-| `models/entity_relation.py` | 8 KB | 实体关系模型（跨模块：metadata + APM + bkm_ipchooser） |
+| `models/data_source.py` | **68 KB**（69,250 B） | DataSource 模型、数据源 CRUD、连接管理 |
+| `models/result_table.py` | **162 KB**（165,916 B） | ResultTable、ResultTableField、Label 模型与管理逻辑 |
+| `models/common.py` | 10 KB（9,729 B） | 基础模型抽象、公共字段 |
+| `models/entity_relation.py` | 19 KB（19,031 B） | 实体关系模型（跨模块：metadata + APM + bkm_ipchooser） |
 
-> ⚠️ **`models/constants.py`（139KB）不归属本专家核心文件**。该文件为全局常量，被所有专家引用，将在 T0-专题总览中做结构化索引（按功能域分组），各子专家按需引用，不作为任何子专家的核心文件。
+> ⚠️ **`models/constants.py`（140 KB / 142,925 B）不归属本专家核心文件**。该文件为全局常量，被所有专家引用，将在 T0-专题总览中做结构化索引（按功能域分组），各子专家按需引用，不作为任何子专家的核心文件。
 
 **子专家**：
 
@@ -155,22 +166,22 @@
 
 | 文件 | 大小 | 主要内容 |
 |------|------|---------|
-| `models/storage.py` | **240 KB** | InfluxDB/ES/Kafka/VM 存储配置模型、存储管理 |
-| `models/data_link/data_link.py` | 56 KB | 数据链路主模型 |
-| `models/data_link/data_link_configs.py` | 42 KB | 数据链路配置 |
-| `models/data_link/relation.py` | 18 KB | 数据链路关系 |
-| `models/data_link/service.py` | 8 KB | 数据链路服务层 |
-| `models/data_link/utils.py` | 10 KB | 数据链路工具 |
-| `models/es_snapshot.py` | 55 KB | ES 快照模型与管理 |
-| `models/influxdb_cluster.py` | 34 KB | InfluxDB 集群管理 |
-| `models/vm/` | 6 文件 | VM (VictoriaMetrics) 相关 |
+| `models/storage.py` | **335 KB**（342,724 B） | InfluxDB/ES/Kafka/VM 存储配置模型、存储管理 |
+| `models/data_link/data_link.py` | **171 KB**（175,349 B） | 数据链路主模型 |
+| `models/data_link/data_link_configs.py` | 80 KB（81,977 B） | 数据链路配置 |
+| `models/data_link/relation.py` | 75 KB（77,040 B） | 数据链路关系 |
+| `models/data_link/service.py` | 11 KB（10,818 B） | 数据链路服务层 |
+| `models/data_link/utils.py` | 19 KB（19,704 B） | 数据链路工具 |
+| `models/es_snapshot.py` | 55 KB（56,179 B） | ES 快照模型与管理 |
+| `models/influxdb_cluster.py` | 35 KB（35,404 B） | InfluxDB 集群管理 |
+| `models/vm/` | 8 文件 | VM (VictoriaMetrics) 相关 |
 
 **子专家**：
 
 | 子专家 | 范围 | 重点文件 |
 |--------|------|---------|
-| 存储引擎 | storage + influxdb_cluster + vm + es_snapshot | `storage.py`(240KB!), `es_snapshot.py`, `influxdb_cluster.py`, `vm/` |
-| 数据链路 | data_link 全包 | `data_link/` (6文件) |
+| 存储引擎 | storage + influxdb_cluster + vm + es_snapshot | `storage.py`(335KB!), `es_snapshot.py`, `influxdb_cluster.py`, `vm/` |
+| 数据链路 | data_link 全包 | `data_link.py`(171KB), `data_link_configs.py`, `relation.py` |
 
 > ⚠️ **数据链路子专家范围边界**：本子专家仅覆盖 `metadata/models/data_link/` 的模型定义层。APM 层的数据链路操作服务（`apm/views.py`、`apm/models/config.py`、`apm/core/discover/precalculation/storage.py`）不在本专题范围内，如需了解请参考 APM 监控模块专家。
 
@@ -182,25 +193,25 @@
 
 | 文件 | 大小 | 主要内容 |
 |------|------|---------|
-| `models/space/space.py` | 8 KB | Space 模型 |
-| `models/space/space_table_id_redis.py` | **74 KB** | Space 与 table_id 的 Redis 缓存映射 |
-| `models/space/utils.py` | 45 KB | 空间工具函数 |
-| `models/space/ds_rt.py` | 17 KB | 空间-数据源-结果表关系 |
-| `models/space/managers.py` | 6 KB | 空间 Manager |
-| `models/space/constants.py` | 7 KB | 空间常量 |
-| `models/custom_report/time_series.py` | **106 KB** | 时序自定义上报 |
-| `models/custom_report/event.py` | 18 KB | 事件自定义上报 |
-| `models/custom_report/base.py` | 20 KB | 自定义上报基类 |
-| `models/custom_report/subscription_config.py` | 33 KB | 订阅配置 |
-| `models/custom_report/log.py` | 5 KB | 日志自定义上报 |
-| `models/record_rule/` | 4 文件 | 记录规则 |
+| `models/space/space.py` | 7 KB（7,502 B） | Space 模型 |
+| `models/space/space_table_id_redis.py` | **101 KB**（103,227 B） | Space 与 table_id 的 Redis 缓存映射 |
+| `models/space/utils.py` | 47 KB（47,673 B） | 空间工具函数 |
+| `models/space/ds_rt.py` | 17 KB（17,701 B） | 空间-数据源-结果表关系 |
+| `models/space/managers.py` | 7 KB（6,836 B） | 空间 Manager（仅 `SpaceTypeManager` / `SpaceManager` 两个） |
+| `models/space/constants.py` | 8 KB（7,982 B） | 空间常量 |
+| `models/custom_report/time_series.py` | **120 KB**（122,945 B） | 时序自定义上报 |
+| `models/custom_report/event.py` | 20 KB（19,966 B） | 事件自定义上报 |
+| `models/custom_report/base.py` | 23 KB（23,648 B） | 自定义上报基类 |
+| `models/custom_report/subscription_config.py` | 46 KB（47,148 B） | 订阅配置 |
+| `models/custom_report/log.py` | 6 KB（5,782 B） | 日志自定义上报 |
+| `models/record_rule/` | 16 个 py（含 `v4/` 子包 11 个） | 记录规则 |
 
 **子专家**：
 
 | 子专家 | 范围 | 重点文件 |
 |--------|------|---------|
-| 空间管理 | space/ 全包 | `space_table_id_redis.py`(74KB), `utils.py`, `space.py` |
-| 自定义上报 | custom_report/ + record_rule/ | `time_series.py`(106KB), `event.py`, `base.py` |
+| 空间管理 | space/ 全包 | `space_table_id_redis.py`(101KB), `utils.py`, `space.py` |
+| 自定义上报 | custom_report/ + record_rule/ | `time_series.py`(120KB), `event.py`, `base.py` |
 
 ### 3.5 专家 4：任务调度与运维
 
@@ -210,11 +221,12 @@
 
 | 文件 | 大小 | 主要内容 |
 |------|------|---------|
-| `task/tasks.py` | 86 KB | Celery 任务定义（核心调度） |
-| `task/` 其余 16 文件 | — | 任务分解模块 |
-| `management/commands/` | 20+ 命令 | Django 管理命令 |
-| `dataflow/` | — | 数据流转配置 |
-| `health_check.py` | 30 KB | 健康检查 |
+| `task/tasks.py` | **111 KB**（113,860 B） | Celery 任务定义（核心调度） |
+| `task/` 其余 19 文件 | — | 任务分解模块（bcs / bkbase / datalink / sync_space / record_rule_v4 / vm 等） |
+| `management/commands/` | 66 个命令 | Django 管理命令 |
+| `health_check.py` | 30 KB（30,851 B） | 健康检查 |
+
+> ⚠️ **不存在 `metadata/dataflow/` 顶层包**：数据流转配置位于 `service/` 与 `models/data_link/`，`tasks.py` 中的任务通过这两层驱动。
 
 **子专家**：无（功能内聚，无需拆分）
 
@@ -228,18 +240,18 @@
 
 | 文件 | 大小 | 主要内容 |
 |------|------|---------|
-| `resources/resources.py` | **152 KB** | 元数据 API Resource 定义 |
-| `resources/` 其余 7 文件 | — | Resource 分组 |
-| `utils/` | 30+ 文件 | 工具函数库 |
-| `service/` | — | 服务层（接口契约归本专家，实现细节归对应功能域子专家） |
-| `models/bcs/` | 4 文件 | BCS（容器服务）集成 |
+| `resources/resources.py` | **162 KB**（166,360 B） | 元数据 API Resource 定义 |
+| `resources/` 其余 10 文件 | — | Resource 分组（含 `bkdata_link.py` 86 KB、`log_datalink.py`、`log_clustering.py` 等） |
+| `utils/` | 15 个 py | 工具函数库 |
+| `service/` | — | 服务层（接口契约归本专家，实现细节归对应功能域子专家；如 `result_table_storage_status.py` 45 KB、`resource_storage.py` 35 KB） |
+| `models/bcs/` | 5 个 py（4 模块 + `__init__.py`） | BCS（容器服务）集成（`cluster.py` 31 KB / 684 行、`resource.py` 23 KB / 563 行、`replace.py` 6.3 KB、`utils.py` 3.6 KB） |
 
 **子专家**：
 
 | 子专家 | 范围 | 重点文件 |
 |--------|------|---------|
-| API资源 | resources/ 全包 | `resources.py`(152KB) |
-| BCS与工具库 | bcs/ + utils/ + service/ | `bcs/cluster.py`(29KB), `utils/` |
+| API资源 | resources/ 全包 | `resources.py`(162KB), `bkdata_link.py`(86KB) |
+| BCS与工具库 | models/bcs/ + utils/ + service/ | `models/bcs/cluster.py`(31KB), `utils/`, `service/` |
 
 ---
 
@@ -388,8 +400,8 @@
 
 | 风险 | 影响 | 缓解措施 |
 |------|------|---------|
-| `storage.py`(240KB) 单文件过大 | 子 agent 上下文溢出 | 存储引擎子专家优先聚焦核心模型，细节按需引用源码行号 |
-| `constants.py`(139KB) 常量过多 | 子 agent 产出冗长 | 契约层只收录高频常量，低频常量按需引用 |
+| `storage.py`(335KB / 342,724 B) 单文件过大 | 子 agent 上下文溢出 | 存储引擎子专家优先聚焦核心模型，细节按需引用源码行号 |
+| `constants.py`(140KB / 142,925 B) 常量过多 | 子 agent 产出冗长 | 契约层只收录高频常量，低频常量按需引用 |
 | 并行子 agent 可能重复调研公共模块 | 资源浪费 | T0-专题总览提前标注公共依赖边界 |
 | 子专家间有交叉调用 | 文档重复描述 | agent.md 中明确"不负责"边界，交叉部分由上游专家覆盖 |
 | 产出文档总量 ~100 份 | 落盘耗时 | 分批落盘，每批完成后立即验收 |
@@ -431,11 +443,11 @@
 
 | 文件 | 大小 | Wiki 现状 | 需补充内容 |
 |------|------|----------|-----------|
-| `models/storage.py` | 240 KB | 仅在模型设计总览中提及 | 存储引擎配置模型详解、InfluxDB/ES/Kafka/VM 配置管理逻辑 |
-| `resources/resources.py` | 152 KB | Wiki 引用的是 `api/metadata/default.py`（不同文件） | Resource 层完整 API 定义、路由映射、权限控制 |
-| `models/constants.py` | 139 KB | 仅在配置章节提及 | 按功能域分组的常量结构化索引 |
-| `models/custom_report/time_series.py` | 106 KB | 无独立文档 | 时序自定义上报全链路：模型→校验→存储→查询 |
-| `models/space/space_table_id_redis.py` | 74 KB | 有 Redis 服务文档但未覆盖模型层细节 | Space-table_id 映射机制、Redis 缓存策略、一致性保障 |
+| `models/storage.py` | 335 KB（342,724 B） | 仅在模型设计总览中提及 | 存储引擎配置模型详解、InfluxDB/ES/Kafka/VM 配置管理逻辑 |
+| `resources/resources.py` | 162 KB（166,360 B） | Wiki 引用的是 `api/metadata/default.py`（不同文件） | Resource 层完整 API 定义、路由映射、权限控制 |
+| `models/constants.py` | 140 KB（142,925 B） | 仅在配置章节提及 | 按功能域分组的常量结构化索引 |
+| `models/custom_report/time_series.py` | 120 KB（122,945 B） | 无独立文档 | 时序自定义上报全链路：模型→校验→存储→查询 |
+| `models/space/space_table_id_redis.py` | 101 KB（103,227 B） | 有 Redis 服务文档但未覆盖模型层细节 | Space-table_id 映射机制、Redis 缓存策略、一致性保障 |
 
 ---
 

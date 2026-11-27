@@ -2,7 +2,7 @@
 
 > **专题**: 元数据管理专题
 > **创建时间**: 2026-07-28
-> **最后更新**: 2026-07-28
+> **最后更新**: 2026-11-26
 > **类型**: 专家（含子专家）
 
 ---
@@ -19,10 +19,10 @@
 
 | 文件 | 大小 | 主要内容 |
 |------|------|---------|
-| `bk-monitor-base/src/bk_monitor_base/metadata/models/data_source.py` | 62 KB | DataSource 模型、数据源 CRUD、连接管理、Consul/GSE 配置同步 |
-| `bk-monitor-base/src/bk_monitor_base/metadata/models/result_table.py` | 139 KB | ResultTable、ResultTableField、ResultTableOption、CMDBLevelRecord 等 |
-| `bk-monitor-base/src/bk_monitor_base/metadata/models/common.py` | 9 KB | Label 标签模型、OptionBase 基类、BaseModel/BaseModelWithTime 抽象基类 |
-| `bk-monitor-base/src/bk_monitor_base/metadata/models/entity_relation.py` | 8 KB | EntityMeta 抽象基类、ResourceDefinition、RelationDefinition、CustomRelationStatus |
+| `/root/bk-monitor/bkmonitor/metadata/models/data_source.py` | 62 KB | DataSource 模型、数据源 CRUD、连接管理、Consul/GSE 配置同步 |
+| `/root/bk-monitor/bkmonitor/metadata/models/result_table.py` | 162 KB | ResultTable、ResultTableField、ResultTableOption、CMDBLevelRecord 等 |
+| `/root/bk-monitor/bkmonitor/metadata/models/common.py` | 9 KB | Label 标签模型、OptionBase 基类、BaseModel/BaseModelWithTime 抽象基类 |
+| `/root/bk-monitor/bkmonitor/metadata/models/entity_relation.py` | 8 KB | EntityMeta 抽象基类、ResourceDefinition、RelationDefinition、CustomRelationStatus |
 
 > ⚠️ **`models/constants.py`（139KB）不归属本专家**。该文件为全局常量，已在 T0-专题总览中做结构化索引，各子专家按需引用。
 
@@ -31,7 +31,7 @@
 | 子专家 | 目录 | 覆盖范围 | 重点文件 |
 |--------|------|---------|---------|
 | 数据源管理子专家 | `sub-experts/数据源管理子专家/` | DataSource 全链路 + 公共模型 | `data_source.py`(62KB), `common.py` |
-| 结果表管理子专家 | `sub-experts/结果表管理子专家/` | ResultTable + Field + Option + CMDBLevelRecord | `result_table.py`(139KB) |
+| 结果表管理子专家 | `sub-experts/结果表管理子专家/` | ResultTable + Field + Option + CMDBLevelRecord | `result_table.py`(162KB) |
 
 ## 四、与其他专家的关系
 

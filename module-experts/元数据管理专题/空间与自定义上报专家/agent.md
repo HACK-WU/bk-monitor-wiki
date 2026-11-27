@@ -2,9 +2,9 @@
 
 - **一句话职责**：管理监控系统的业务空间隔离（Space）、自定义上报（CustomReport：时序/事件/日志）和记录规则（RecordRule）三大能力域
 - **负责的模块**：
-  - `bk-monitor-base/src/bk_monitor_base/metadata/models/space/` — 空间模型与 Redis 路由推送（6 文件）
-  - `bk-monitor-base/src/bk_monitor_base/metadata/models/custom_report/` — 自定义上报模型（5 文件：时序/事件/日志/基类/订阅配置）
-  - `bk-monitor-base/src/bk_monitor_base/metadata/models/record_rule/` — 记录规则模型（4 文件）
+  - `/root/bk-monitor/bkmonitor/metadata/models/space/` — 空间模型与 Redis 路由推送（6 文件）
+  - `/root/bk-monitor/bkmonitor/metadata/models/custom_report/` — 自定义上报模型（5 文件：时序/事件/日志/基类/订阅配置）
+  - `/root/bk-monitor/bkmonitor/metadata/models/record_rule/` — 记录规则模型（4 文件）
 - **何时找这个专家**：
   - 需要理解空间隔离原理（BKCC/BCS/BKCI/BKSAAS 四种空间类型如何路由数据）
   - 需要创建/修改/删除自定义时序、事件或日志上报

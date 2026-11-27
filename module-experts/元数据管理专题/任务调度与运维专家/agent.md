@@ -43,7 +43,7 @@
 | `task/refresh_default_rp.py` | 1 KB | InfluxDB 默认 RP 策略刷新 |
 | `task/utils.py` | 1 KB | 批量操作工具函数（bulk_handle、chunk_list） |
 
-核心文件路径：`bk-monitor-base/src/bk_monitor_base/metadata/task/`
+核心文件路径：`/root/bk-monitor/bkmonitor/metadata/task/`
 
 ### 2.2 management/commands/ — Django 管理命令（60 个文件）
 
@@ -59,7 +59,7 @@
 | **迁移** | `migrate_nano_log`, `switch_data_id_from_influxdb_to_bkbase_v4` | 4 |
 | **其他** | `deploy_official_plugin`, `modify_kafka_cluster`, `query_es_index` 等 | 10 |
 
-核心文件路径：`bk-monitor-base/src/bk_monitor_base/metadata/management/commands/`
+核心文件路径：`/root/bk-monitor/bkmonitor/metadata/management/commands/`
 
 ### 2.3 tools/ — 运维工具
 
@@ -67,38 +67,46 @@
 |------|------|------|
 | `tools/redis_lock.py` | 2.5 KB | Redis 分布式锁（DistributedLock） |
 
-核心文件路径：`bk-monitor-base/src/bk_monitor_base/metadata/tools/`
+核心文件路径：`/root/bk-monitor/bkmonitor/metadata/tools/`
 
 ### 2.4 data/ — 种子数据
 
-| 文件 | 大小 | 内容 |
-|------|------|------|
-| `data/init_data.json` | 177 KB | 内置结果表、字段、存储配置 |
-| `data/init_resulttable.json` | 209 KB | 结果表初始化数据 |
-| `data/init_datasource.json` | 11 KB | 数据源初始化数据 |
-| `data/init_label.json` | 4 KB | 标签初始化数据 |
-| `data/init_cluster_info.json` | 666 B | 集群信息初始化 |
-| `data/init_storage.json` | 753 B | 存储初始化 |
-| `data/init_ts_or_event_group.json` | 2 KB | 时序/事件组初始化 |
-| `data/description_unit.json` | 98 KB | 单位描述 |
-| `data/bkci_data.json` | 6 KB | BKCI 数据 |
-| `data/k8s_events.json` | 6 KB | K8s 事件 |
-| `data/k8s_metrics/` (24 YAML) | — | K8s 指标定义（apiserver/etcd/kubelet/node 等） |
-| `data/metadata_resulttablefield.txt` | 5 KB | 结果表字段文本 |
+> ⚠️ 两张 metadata 树的 data/ 内容不同：活跃树 `bkmonitor/metadata/data/` 为运行时真源（共 8 项 = 7 个文件 + `k8s_metrics/` 目录，内含 27 个 YAML），
+> 冻结树 `bk-monitor-base/metadata/data/` 为 V2 快照（11 个文件 + `k8s_metrics/` 目录，共 12 项，内含 25 个 YAML；其中 `init_data.json` 存在但**全仓无代码引用**）。
+> `bkmonitor/settings.py:121-128` 已把 `bk_monitor_base.metadata` 从 INSTALLED_APPS 剔除，故**以下活跃树**才是生效内容。
 
-核心文件路径：`bk-monitor-base/src/bk_monitor_base/metadata/data/`
+| 文件（活跃树） | 大小 | 内容 |
+|------|------|------|
+| `data/init_data.json` | 2198 行 / 53 KB | 综合种子数据：`result_table_list` 35 + `cluster_list` 2 + `datasource_list` 12 |
+| `data/description_unit.json` | 2686 行 / 99 KB | 指标单位与中文描述 |
+| `data/description_append.json` | 177 行 / 5 KB | 字段描述补充（0048 迁移消费） |
+| `data/heartbeat_data.json` | — | 采集器心跳上报元数据（0014 迁移消费） |
+| `data/bkci_data.json` | 231 行 / 7 KB | BKCI 指标（管理命令消费，非 Migration） |
+| `data/k8s_events.json` | 391 行 / 8 KB | K8s 内置事件（26 个） |
+| `data/k8s_metrics/`（27 YAML） | — | K8s 指标定义（较冻结树多 `gpu.yaml`、`pod_memory.yaml`）；由 `bkmonitor/utils/k8s_metric.py` 以 `os.getcwd()` 为基准 `os.walk` 加载 |
+| `data/metadata_resulttablefield.txt` | 97 行 / 5 KB | 结果表字段速查（制表符分隔） |
+
+核心文件路径：`/root/bk-monitor/bkmonitor/metadata/data/`
 
 ### 2.5 migrations/ — 数据库迁移
 
-| 文件 | 大小 | 内容 |
+| 文件（活跃树，共 405 个 py） | 大小 | 内容 |
 |------|------|------|
-| `migrations/0001_initial.py` | 115 KB | 初始模型迁移 |
-| `migrations/0002_initial_data.py` | 7 KB | 初始数据加载（label/cluster/datasource/resulttable/storage） |
-| `migrations/0003_init_storage_backend_info.py` | 3 KB | 存储后端信息初始化 |
-| `migrations/0004_*.py` | 4 KB | DataBusConfig/DataIdConfig 变更 |
-| `migrations/0005_*.py` | 16 KB | RelationDefinition/ResourceDefinition 新增 |
+| `migrations/0001_initial.py` | 276 行 / 13.5 KB | 初始模型迁移 |
+| `migrations/0002_create_initial_metadata.py` | 238 行 / 8.4 KB | 种子数据加载（读 `init_data.json`，含 cluster/datasource/resulttable/field/kafka/influx） |
+| `migrations/0003_auto_20190225_1532.py` | 2.6 KB | 自动生成变更 |
+| `migrations/0004_resulttablefield_description.py` | 1.1 KB | 字段描述字段 |
+| `migrations/0005_clean_timestamp_field.py` | 1.4 KB | timestamp 字段清理 |
+| `migrations/0025_init_label_info.py` | 227 行 / 5.5 KB | Label 初始化（硬编码 17 条，不读 JSON） |
+| `migrations/0028_init_datasource_label.py` | 65 行 / 2.1 KB | 批量 update type/source label |
+| `migrations/0029_create_kafka_storage_for_init_rt.py` | 68 行 / 2.3 KB | 为种子结果表补建 Kafka 存储 |
+| `migrations/0048_update_field_description.py` | 69 行 / 2.4 KB | 更新字段描述与表中文名 |
 
-核心文件路径：`bk-monitor-base/src/bk_monitor_base/metadata/migrations/`
+> 冻结树对应文件为 `bk_monitor_base/metadata/migrations/`（仅 6 个 py）：`0001_initial.py` 1977 行 / 115 KB、
+> `0002_initial_data.py` 201 行 / 7.4 KB、`0003_init_storage_backend_info.py`、`0004_databusconfig_*`、`0005_relationdefinition_*`。
+> 本仓库运行时使用的命名是 `0002_create_initial_metadata.py`，**没有** `0002_initial_data.py`。
+
+核心文件路径：`/root/bk-monitor/bkmonitor/metadata/migrations/`
 
 ---
 

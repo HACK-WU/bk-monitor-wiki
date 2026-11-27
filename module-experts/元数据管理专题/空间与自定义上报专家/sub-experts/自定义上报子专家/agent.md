@@ -2,11 +2,11 @@
 
 - **一句话职责**：管理监控系统的自定义上报（时序/事件/日志）和记录规则（RecordRule）两大能力域
 - **负责的模块**：
-  - `bk-monitor-base/src/bk_monitor_base/metadata/models/custom_report/base.py` — CustomGroupBase 抽象基类，定义 create/modify/delete 统一流程（503 行）
-  - `bk-monitor-base/src/bk_monitor_base/metadata/models/custom_report/time_series.py` — TimeSeriesGroup 时序自定义上报，三层模型 Group→Scope→Metric（2593 行，106KB）
-  - `bk-monitor-base/src/bk_monitor_base/metadata/models/custom_report/event.py` — EventGroup 事件自定义上报，ES 存储（471 行）
-  - `bk-monitor-base/src/bk_monitor_base/metadata/models/custom_report/log.py` — LogGroup 日志自定义上报，计算平台存储（153 行）
-  - `bk-monitor-base/src/bk_monitor_base/metadata/models/record_rule/rules.py` — RecordRule 预计算规则 + ResultTableFlow 计算平台数据流（399 行）
+  - `/root/bk-monitor/bkmonitor/metadata/models/custom_report/base.py` — CustomGroupBase 抽象基类，定义 create/modify/delete 统一流程（503 行）
+  - `/root/bk-monitor/bkmonitor/metadata/models/custom_report/time_series.py` — TimeSeriesGroup 时序自定义上报，三层模型 Group→Scope→Metric（2593 行，106KB）
+  - `/root/bk-monitor/bkmonitor/metadata/models/custom_report/event.py` — EventGroup 事件自定义上报，ES 存储（471 行）
+  - `/root/bk-monitor/bkmonitor/metadata/models/custom_report/log.py` — LogGroup 日志自定义上报，计算平台存储（153 行）
+  - `/root/bk-monitor/bkmonitor/metadata/models/record_rule/rules.py` — RecordRule 预计算规则 + ResultTableFlow 计算平台数据流（399 行）
 - **何时找这个子专家**：
   - 需要创建/修改/删除自定义时序、事件或日志上报
   - 需要了解自定义上报从接入→校验→存储→查询的完整链路

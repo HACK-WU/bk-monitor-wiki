@@ -2,7 +2,7 @@
 
 > **专题**: 元数据管理专题
 > **创建时间**: 2026-07-29
-> **最后更新**: 2026-07-29
+> **最后更新**: 2026-11-26
 > **类型**: 专家（无子专家）
 
 ---
@@ -17,25 +17,58 @@
 
 ## 二、覆盖文件清单
 
+> ⚠️ **关键前提：本专题涉及两套互斥的 metadata app**
+>
+> - **活跃树**（运行时真源）：`/root/bk-monitor/bkmonitor/metadata/`，Django app label = `metadata`
+> - **冻结树**（V2 时代快照）：`/root/bk-monitor/bk-monitor-base/src/bk_monitor_base/metadata/`，Django app label = `old_metadata`
+>
+> `bkmonitor/settings.py:121-128` 通过 `if app != "bk_monitor_base.metadata"` 把冻结树从 `INSTALLED_APPS` 剔除，
+> 因此**当前运行时实际生效的是活跃树**。两套 Migration 互斥使用，包内引用需按树分别理解。
+
+### 2.1 活跃树（`bkmonitor/metadata/`，运行时生效）
+
 | 文件 | 大小 | 主要内容 |
 |------|------|---------|
-| `bk-monitor-base/src/bk_monitor_base/metadata/data/init_datasource.json` | 11KB | 内置数据源定义（bk_data_id, source_label, type_label, etl_config） |
-| `bk-monitor-base/src/bk_monitor_base/metadata/data/init_resulttable.json` | 209KB | 内置结果表及字段定义（table_id, field_list 含 field_name/tag/unit/description） |
-| `bk-monitor-base/src/bk_monitor_base/metadata/data/init_data.json` | 177KB | 旧版综合种子数据（result_table_list + datasource_list + cluster_list） |
-| `bk-monitor-base/src/bk_monitor_base/metadata/data/description_unit.json` | 98KB | 指标描述与单位（result_table_id + item → conversion_unit, description, item_display） |
-| `bk-monitor-base/src/bk_monitor_base/metadata/data/init_label.json` | 4KB | 标签分类体系（source_label, result_table_label, type_label 三级分类） |
-| `bk-monitor-base/src/bk_monitor_base/metadata/data/init_storage.json` | 0.7KB | 存储路由配置（哪些表走 Kafka） |
-| `bk-monitor-base/src/bk_monitor_base/metadata/data/init_cluster_info.json` | 0.7KB | 存储集群初始化配置（Kafka/InfluxDB/ES 地址） |
-| `bk-monitor-base/src/bk_monitor_base/metadata/data/init_ts_or_event_group.json` | 2KB | 时序组和事件组初始化 |
-| `bk-monitor-base/src/bk_monitor_base/metadata/data/k8s_metrics/` | 25个YAML | K8s 各组件内置指标定义（apiserver, kubelet, etcd, container 等） |
-| `bk-monitor-base/src/bk_monitor_base/metadata/data/k8s_events.json` | 6KB | K8s 内置事件定义（事件名 + 维度列表） |
-| `bk-monitor-base/src/bk_monitor_base/metadata/data/bkci_data.json` | 6KB | BKCI 数据指标定义 |
-| `bk-monitor-base/src/bk_monitor_base/metadata/data/metadata_resulttablefield.txt` | 5KB | 表字段速查（table_id\|field\|unit\|description 制表符分隔） |
-| `bk-monitor-base/src/bk_monitor_base/metadata/migrations/0002_initial_data.py` | 7KB | Django Migration 加载入口（bk-monitor-base 侧） |
-| `bkmonitor/metadata/migrations/0002_create_initial_metadata.py` | 8KB | 旧版 Migration 加载入口（init_data.json） |
-| `bkmonitor/metadata/migrations/0008_import_field_descriptions.py` | 8KB | description_unit 导入 Migration |
-| `bk-monitor-base/src/bk_monitor_base/metadata/utils/k8s_metric.py` | 1.2KB | K8s 指标/事件运行时加载（bk-monitor-base 侧） |
-| `bkmonitor/bkmonitor/utils/k8s_metric.py` | 1.9KB | K8s 指标/事件运行时加载（bkmonitor 侧） |
+| `data/init_data.json` | 2198 行 / 53KB | 综合种子数据（`result_table_list` 35 条 + `cluster_list` 2 条 + `datasource_list` 12 条） |
+| `data/description_unit.json` | 2686 行 / 99KB | 指标描述与单位（`result_table_id` + `item` → `conversion_unit`, `description`, `item_display`） |
+| `data/description_append.json` | 177 行 / 5KB | 字段描述补充（由 0048 迁移消费） |
+| `data/heartbeat_data.json` | 132 行 / 3.4KB | 心跳上报元数据（由 0014 迁移消费） |
+| `data/k8s_metrics/` | 27 个 YAML | K8s 各组件内置指标定义（apiserver, kubelet, etcd, container, gpu, pod_memory 等） |
+| `data/k8s_events.json` | 391 行 / 8KB（末行无换行，实际 392 行） | K8s 内置事件定义（26 个事件名 + 维度列表） |
+| `data/bkci_data.json` | 231 行 / 7KB | BKCI 数据指标定义（由管理命令消费，不在 Migration 中） |
+| `data/metadata_resulttablefield.txt` | 97 行 / 5KB | 表字段速查（制表符分隔） |
+| `migrations/0002_create_initial_metadata.py` | 238 行 / 8KB | **活跃树种子数据加载入口**（读 `init_data.json`） |
+| `migrations/0008_import_field_descriptions.py` | 227 行 / 8KB | `description_unit.json` 导入 + system.load + ip 字段 |
+| `migrations/0014_add_heartbeat_monitor_data.py` | 217 行 / 7KB | `heartbeat_data.json` 心跳上报元数据 |
+| `migrations/0025_init_label_info.py` | 227 行 / 5KB | Label 初始化（**硬编码 17 条 `Lable.objects.create`，不读 JSON**） |
+| `migrations/0028_init_datasource_label.py` | 65 行 / 2KB | 批量 `update(type_label, source_label)` + 3 个事件源改 `bk_event` |
+| `migrations/0029_create_kafka_storage_for_init_rt.py` | 68 行 / 2KB | 为 `init_data.json` 中全部结果表补建 Kafka 存储 |
+| `migrations/0048_update_field_description.py` | 69 行 / 2KB | `description_append.json` 更新字段描述与表中文名 |
+| `utils/`（15 个 py） | — | 工具函数库，**不含 k8s_metric.py** |
+
+### 2.2 冻结树（`bk-monitor-base/src/bk_monitor_base/metadata/`，当前不生效）
+
+| 文件 | 大小 | 主要内容 |
+|------|------|---------|
+| `data/init_datasource.json` | 491 行 / 11KB | 内置数据源定义（28 条） |
+| `data/init_resulttable.json` | 8541 行 / 209KB | 内置结果表及字段定义（52 条） |
+| `data/init_label.json` | 199 行 / 4KB | 标签分类体系（22 条，三级 label_type） |
+| `data/init_storage.json` | 39 行 / 0.7KB | 存储路由配置（`kafka_storage` 36 个表） |
+| `data/init_ts_or_event_group.json` | 84 行 / 2KB | 时序组 9 条 + 事件组 1 条 |
+| `data/init_data.json` | 6835 行 / 177KB | 综合种子数据（52 + 3 + 28） |
+| `data/description_unit.json` | 2684 行 / 98KB | 指标描述与单位 |
+| `data/k8s_metrics/` | 25 个 YAML | K8s 内置指标（无 gpu.yaml / pod_memory.yaml） |
+| `data/k8s_events.json` | 6233 B | K8s 内置事件 |
+| `migrations/0002_initial_data.py` | 201 行 / 7KB | 冻结树种子加载入口（`apps.get_model("old_metadata", X)`） |
+| `utils/k8s_metric.py` | 43 行 / 1.2KB | K8s 指标/事件运行时加载（`__file__` 定位 BASE_DIR） |
+
+### 2.3 双侧同名文件对照
+
+| 文件 | 活跃树 | 冻结树 |
+|------|--------|--------|
+| K8s 指标加载 | `bkmonitor/bkmonitor/utils/k8s_metric.py`（53 行 / 1.9KB，`os.getcwd()` 定位） | `bk_monitor_base/metadata/utils/k8s_metric.py`（43 行 / 1.2KB，`__file__` 定位） |
+| 种子加载入口 | `metadata/migrations/0002_create_initial_metadata.py` | `metadata/migrations/0002_initial_data.py` |
+| migration_util | `metadata/migration_util.py`（23.6KB） | `metadata/migration_util.py`（10.6KB） |
 
 ## 三、无子专家
 

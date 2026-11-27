@@ -3,7 +3,7 @@
 > **父专家**: 元数据核心模型专家
 > **类型**: 子专家
 > **创建时间**: 2026-07-28
-> **最后更新**: 2026-07-28
+> **最后更新**: 2026-11-26
 
 ---
 
@@ -19,8 +19,8 @@
 
 | 文件 | 大小 | 主要内容 |
 |------|------|---------|
-| `bk-monitor-base/src/bk_monitor_base/metadata/models/data_source.py` | 62 KB | DataSource 模型、DataSourceOption、DataSourceResultTable、CRUD、配置同步 |
-| `bk-monitor-base/src/bk_monitor_base/metadata/models/common.py` | 9 KB | Label 标签模型、OptionBase 选项基类 |
+| `/root/bk-monitor/bkmonitor/metadata/models/data_source.py` | 62 KB | DataSource 模型、DataSourceOption、DataSourceResultTable、CRUD、配置同步 |
+| `/root/bk-monitor/bkmonitor/metadata/models/common.py` | 9 KB | Label 标签模型、OptionBase 选项基类 |
 
 > ⚠️ **不覆盖**: `result_table.py`（归结果表管理子专家）、`entity_relation.py`（已在父专家覆盖）、`constants.py`（全局常量，按需引用）
 

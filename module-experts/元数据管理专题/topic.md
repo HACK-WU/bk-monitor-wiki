@@ -2,7 +2,7 @@
 
 > **专题标识**: `元数据管理专题`
 > **创建时间**: 2026-07-28
-> **模块路径**: `bk-monitor-base/src/bk_monitor_base/metadata/`
+> **模块路径**: `/root/bk-monitor/bkmonitor/metadata/`
 > **专题路径**: `.module-experts/元数据管理专题/`
 
 ---

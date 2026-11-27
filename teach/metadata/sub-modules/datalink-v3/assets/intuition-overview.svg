@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="470" viewBox="0 0 980 470" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">
+  <rect width="980" height="470" fill="#ffffff"/>
+
+  <text x="24" y="40" font-size="18" font-weight="700" fill="#1f2937">V3 链路在解决什么：把「各说各话的搬运」变成「一份说明书，多个搬运工照着搬」</text>
+
+  <!-- 左：不这么做 -->
+  <rect x="24" y="66" width="440" height="360" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="96" font-size="15" font-weight="700" fill="#334155">不这么做：每个采集端自己对接每一种仓库</text>
+
+  <!-- 采集端三个 -->
+  <rect x="52" y="116" width="88" height="52" rx="6" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="96" y="147" font-size="12" fill="#1f2937" text-anchor="middle">采集端 A</text>
+  <rect x="52" y="182" width="88" height="52" rx="6" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="96" y="213" font-size="12" fill="#1f2937" text-anchor="middle">采集端 B</text>
+  <rect x="52" y="248" width="88" height="52" rx="6" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="96" y="279" font-size="12" fill="#1f2937" text-anchor="middle">采集端 C</text>
+
+  <!-- 仓库三个 -->
+  <rect x="344" y="116" width="96" height="52" rx="6" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="392" y="147" font-size="12" fill="#1f2937" text-anchor="middle">仓库 ①</text>
+  <rect x="344" y="182" width="96" height="52" rx="6" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="392" y="213" font-size="12" fill="#1f2937" text-anchor="middle">仓库 ②</text>
+  <rect x="344" y="248" width="96" height="52" rx="6" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="392" y="279" font-size="12" fill="#1f2937" text-anchor="middle">仓库 ③</text>
+
+  <!-- 九条交叉线 -->
+  <g stroke="#94a3b8" stroke-width="1.1" fill="none">
+    <path d="M140 142 L344 142"/><path d="M140 142 L344 208" opacity=".55"/><path d="M140 142 L344 274" opacity=".35"/>
+    <path d="M140 208 L344 142" opacity=".55"/><path d="M140 208 L344 208"/><path d="M140 208 L344 274" opacity=".55"/>
+    <path d="M140 274 L344 142" opacity=".35"/><path d="M140 274 L344 208" opacity=".55"/><path d="M140 274 L344 274"/>
+  </g>
+
+  <rect x="52" y="316" width="388" height="88" rx="6" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="68" y="340" font-size="12.5" fill="#7c2d12">· 3 个采集端 × 3 种仓库 = 9 条对接要维护</text>
+  <text x="68" y="362" font-size="12.5" fill="#7c2d12">· 新增 1 种仓库：所有采集端都要改并全量升级</text>
+  <text x="68" y="384" font-size="12.5" fill="#7c2d12">· 查询方还得逐个打听「我的数据在哪、叫什么」</text>
+
+  <!-- 右：本项目做法 -->
+  <rect x="492" y="66" width="464" height="360" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="512" y="96" font-size="15" font-weight="700" fill="#14532d">本项目：采集端只管丢，说明书统一下发</text>
+
+  <rect x="516" y="184" width="84" height="52" rx="6" fill="#dcfce7" stroke="#4ade80"/>
+  <text x="558" y="215" font-size="12" fill="#14532d" text-anchor="middle">采集端</text>
+
+  <!-- 通道：一条带 label 的管子 -->
+  <rect x="620" y="176" width="82" height="68" rx="6" fill="#dcfce7" stroke="#4ade80"/>
+  <text x="661" y="203" font-size="11.5" fill="#14532d" text-anchor="middle">固定通道</text>
+  <text x="661" y="222" font-size="11" fill="#166534" text-anchor="middle">（编号定死）</text>
+  <line x1="630" y1="234" x2="692" y2="234" stroke="#4ade80" stroke-width="1"/>
+  <text x="661" y="248" font-size="10.5" fill="#166534" text-anchor="middle">混放，靠标签认人</text>
+
+  <!-- 说明书 -->
+  <rect x="620" y="118" width="176" height="46" rx="6" fill="#e0f2fe" stroke="#7dd3fc"/>
+  <text x="708" y="140" font-size="11.5" fill="#0c4a6e" text-anchor="middle">说明书（配置中心一份）</text>
+  <text x="708" y="157" font-size="10.5" fill="#075985" text-anchor="middle">洗成什么格式 / 写到哪</text>
+  <path d="M708 164 L708 176" stroke="#7dd3fc" stroke-width="1.4" marker-end="url(#ar1)"/>
+
+  <!-- 搬运工 -->
+  <rect x="722" y="184" width="86" height="52" rx="6" fill="#dcfce7" stroke="#4ade80"/>
+  <text x="765" y="208" font-size="11.5" fill="#14532d" text-anchor="middle">搬运工</text>
+  <text x="765" y="225" font-size="10.5" fill="#166534" text-anchor="middle">读说明书干活</text>
+
+  <path d="M600 210 L620 210" stroke="#4ade80" stroke-width="1.6" marker-end="url(#ar1)"/>
+  <path d="M702 210 L722 210" stroke="#4ade80" stroke-width="1.6" marker-end="url(#ar1)"/>
+
+  <!-- 仓库 -->
+  <rect x="830" y="184" width="100" height="52" rx="6" fill="#dcfce7" stroke="#4ade80"/>
+  <text x="880" y="215" font-size="12" fill="#14532d" text-anchor="middle">仓库</text>
+  <path d="M808 210 L830 210" stroke="#4ade80" stroke-width="1.6" marker-end="url(#ar1)"/>
+
+  <rect x="512" y="316" width="430" height="88" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="528" y="340" font-size="12.5" fill="#1e3a8a">· 采集端只认通道，不认仓库 → 换仓库不动采集端</text>
+  <text x="528" y="362" font-size="12.5" fill="#1e3a8a">· 新增仓库/清洗规则 = 改一份说明书，不用升级采集端</text>
+  <text x="528" y="384" font-size="12.5" fill="#1e3a8a">· 代价：通道是混放的，必须靠标签区分来源，容易看错表</text>
+
+  <!-- 箭头定义 -->
+  <defs>
+    <marker id="ar1" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#4ade80"/>
+    </marker>
+  </defs>
+
+  <text x="24" y="452" font-size="11.5" fill="#64748b">看图：左边是「点对点对接」，每多一个仓库就多一条线；右边是「通道 + 说明书」，采集端和仓库被隔开，谁变都只动一个地方。</text>
+</svg>

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560" role="img" aria-label="一封信与一叠卡片的对照">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .panel { fill: #f5f7fa; stroke: #c8d0da; stroke-width: 1.5; }
+      .title { font-family: "Noto Sans CJK SC","Microsoft YaHei",sans-serif; font-size: 19px; font-weight: 700; fill: #1f2937; }
+      .sub   { font-family: "Noto Sans CJK SC","Microsoft YaHei",sans-serif; font-size: 13px; fill: #4b5563; }
+      .body  { font-family: "Noto Sans CJK SC","Microsoft YaHei",sans-serif; font-size: 13.5px; fill: #1f2937; }
+      .small { font-family: "Noto Sans CJK SC","Microsoft YaHei",sans-serif; font-size: 12px; fill: #6b7280; }
+      .letter { fill: #ffffff; stroke: #8b9aaa; stroke-width: 1.6; }
+      .line  { stroke: #b6c0cc; stroke-width: 1.4; }
+      .card  { fill: #ffffff; stroke: #7f8fa3; stroke-width: 1.6; }
+      .arrow { stroke: #4a5568; stroke-width: 2; fill: none; }
+      .arrowd { fill: #4a5568; }
+      .accent { fill: #e8eef7; stroke: #5b7fa6; stroke-width: 1.8; }
+      .dash { stroke: #9aa7b5; stroke-width: 1.3; stroke-dasharray: 5 4; fill: none; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1080" height="560"/>
+
+  <!-- 左：一封信 -->
+  <rect class="panel" x="24" y="24" width="496" height="512" rx="10"/>
+  <text class="title" x="272" y="60" text-anchor="middle">做法一：把全部说明写成一封长信</text>
+  <text class="sub" x="272" y="84" text-anchor="middle">写完交给中间人，中间人整封读一遍才开工</text>
+
+  <!-- 信封 -->
+  <rect class="letter" x="70" y="108" width="404" height="336" rx="6"/>
+  <!-- 信封内的段落块 -->
+  <rect class="accent" x="88" y="126" width="368" height="46" rx="4"/>
+  <text class="body" x="102" y="154">① 这条通道叫什么编号</text>
+
+  <rect class="accent" x="88" y="182" width="368" height="74" rx="4"/>
+  <text class="body" x="102" y="206">② 消息放在哪个队列、怎么连</text>
+  <text class="small" x="102" y="228">地址 / 口令 / 加密开关全写在一处</text>
+  <text class="small" x="102" y="246">队列名里嵌了编号，编号一变就得换队列</text>
+
+  <rect class="accent" x="88" y="266" width="368" height="88" rx="4"/>
+  <text class="body" x="102" y="290">③ 洗成什么形状（清洗规则）</text>
+  <text class="small" x="102" y="312">规则由平台写死在这里，读信的人照做</text>
+  <text class="small" x="102" y="330">字段名在两侧叫法相反，写入时要对调</text>
+  <text class="small" x="102" y="348">可裁剪成精简版：单位、说明直接丢掉</text>
+
+  <rect class="accent" x="88" y="364" width="368" height="62" rx="4"/>
+  <text class="body" x="102" y="388">④ 写到哪几个仓库（逐条列举）</text>
+  <text class="small" x="102" y="410">仓库种类在这里就定死了，只认写死的那几种</text>
+
+  <!-- 信封下方等待提示 -->
+  <path class="dash" d="M 272 446 L 272 474"/>
+  <text class="small" x="272" y="494" text-anchor="middle">改一个字也要整封重写重投，等下一轮才生效</text>
+
+  <!-- 中间箭头 -->
+  <path class="arrow" d="M 536 280 L 566 280"/>
+  <path class="arrowd" d="M 566 274 L 578 280 L 566 286 Z"/>
+
+  <!-- 右：一叠卡片 -->
+  <rect class="panel" x="592" y="24" width="464" height="512" rx="10"/>
+  <text class="title" x="824" y="60" text-anchor="middle">做法二：拆成一叠各自独立的卡片</text>
+  <text class="sub" x="824" y="84" text-anchor="middle">每张卡片只讲一件事，交给调度中心逐块核对</text>
+
+  <!-- 卡片 1 -->
+  <rect class="card" x="624" y="104" width="400" height="56" rx="5"/>
+  <text class="body" x="640" y="128">卡片 A：通道编号 + 队列</text>
+  <text class="small" x="640" y="148">只有身份与入口，不涉及形状</text>
+
+  <!-- 卡片 2 -->
+  <rect class="card" x="624" y="172" width="400" height="72" rx="5"/>
+  <text class="body" x="640" y="196">卡片 B：表长什么样（字段 + 类型）</text>
+  <text class="small" x="640" y="216">字段别名单独一栏，不与真实名混用</text>
+  <text class="small" x="640" y="234">时间字段默认由下游自动补</text>
+
+  <!-- 卡片 3 -->
+  <rect class="card" x="624" y="256" width="400" height="86" rx="5"/>
+  <text class="body" x="640" y="280">卡片 C：这张表写进哪个仓库</text>
+  <text class="small" x="640" y="300">仓库种类由卡片类型决定，可并存多张</text>
+  <text class="small" x="640" y="318">定时切分 / 主键 / 白名单逐项声明</text>
+  <text class="small" x="640" y="336">白名单可只放行在用字段</text>
+
+  <!-- 卡片 4 -->
+  <rect class="card" x="624" y="354" width="400" height="76" rx="5"/>
+  <text class="body" x="640" y="378">卡片 D：谁负责搬、搬到哪个出口</text>
+  <text class="small" x="640" y="398">搬运规则也写成一张卡片，不再写进信里</text>
+  <text class="small" x="640" y="416">出口由调度中心按引用关系拼装</text>
+
+  <path class="dash" d="M 824 444 L 824 466"/>
+  <text class="small" x="824" y="486" text-anchor="middle">改哪张就只改哪张；每张卡片各自有状态可查</text>
+  <text class="small" x="824" y="510" text-anchor="middle">代价：要先维护卡片之间的引用关系，对不上就报错</text>
+</svg>
